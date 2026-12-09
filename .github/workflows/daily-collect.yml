@@ -104,6 +104,11 @@ jobs:
       MAIL_TO_OVERRIDE: ${{ github.event.inputs.mail_to_override }}
       NEXT_PUBLIC_BASE_PATH: /kr-reg-change-watch
       NEXT_PUBLIC_SUBSCRIPTION_API_URL: ${{ secrets.SUBSCRIPTION_API_URL }}
+      # 용량 기준: 넘으면 가장 오래된 날짜부터 정리 (scripts/prune-data.ts). GitHub 파일 한도 100MB, Pages 한도 1GB
+      RETENTION_MAX_FILE_MB: 80
+      RETENTION_MAX_SITE_MB: 900
+      RETENTION_MAX_DATA_MB: 500
+      RETENTION_KEEP_MIN_DAYS: 30
       FETCH_LOOKBACK_DAYS: 1
       FETCH_RETRIES: 2
       FETCH_TIMEOUT_MS: 30000
@@ -486,6 +491,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          npm run data:prune
           npm run status:update
           if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' data; then
             echo "::error::Conflict markers found in generated data files."
@@ -555,12 +561,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}"
+          npm run data:prune
           npm run data:status
-          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' data/data 2>/dev/null; then
+          npm run status:update
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' data 2>/dev/null; then
             echo "::error::Conflict markers found in generated data files."
             exit 1
           fi
-          git add data/data
+          git add data
           if git diff --cached --quiet; then
             echo "No data-specific collection changes to commit."
           else
@@ -590,7 +598,7 @@ jobs:
 
       - name: Build static website
         if: ${{ always() && env.DEPLOY_SITE == '1' }}
-        run: npm run build
+        run: bash scripts/build-site.sh
 
       - uses: actions/configure-pages@v5
         if: ${{ always() && env.DEPLOY_SITE == '1' }}

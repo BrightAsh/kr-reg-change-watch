@@ -1,5 +1,6 @@
 import DetailAiSummaryButton from "@/components/DetailAiSummaryButton";
 import DetailBackLink from "@/components/DetailBackLink";
+import ThemeToggle from "@/components/ThemeToggle";
 import { categoryLabels, itemCategory } from "@/lib/categories";
 import { changeTypeLabels, confidenceLabels, documentTypeLabels, sourceTypeLabels } from "@/lib/labels";
 import type { CollectedItem } from "@/lib/types";
@@ -60,6 +61,7 @@ export default function ItemDetailView({ item, backHref, backLabel = "목록으�
           <p>한국석유공사</p>
           <strong>법령·고시·지침 모니터링</strong>
         </div>
+        <ThemeToggle />
       </div>
 
       <DetailBackLink fallbackHref={backHref} label={backLabel} />

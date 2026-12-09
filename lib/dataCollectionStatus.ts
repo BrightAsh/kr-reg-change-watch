@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { CollectionLog, DailyCollection } from "./types";
+import { laterDate, readRetentionCutoff } from "./retention";
 import type {
   CollectionDayState,
   CollectionDayStatus,
@@ -75,7 +76,7 @@ export async function writeDataCollectionStatusReport(): Promise<CollectionStatu
 export async function buildDataCollectionStatusReport(): Promise<CollectionStatusReport> {
   const endDate = kstToday();
   const [dailyMap, failureMap] = await Promise.all([readDailyMap(), readFailureMap()]);
-  const startDate = earliestDate([defaultStartDate, ...dailyMap.keys(), ...failureMap.keys()]);
+  const startDate = laterDate(earliestDate([defaultStartDate, ...dailyMap.keys(), ...failureMap.keys()]), await readRetentionCutoff());
   const days: CollectionDayStatus[] = [];
   for (const date of enumerateDates(startDate, endDate)) {
     const daily = dailyMap.get(date) || null;

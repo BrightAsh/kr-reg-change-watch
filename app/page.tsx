@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ItemExplorer from "@/components/ItemExplorer";
 import MailAlertDialog from "@/components/MailAlertDialog";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   readAvailableDailyDates,
   readAvailableDataDailyDates,
@@ -36,6 +37,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="header-actions">
+          <ThemeToggle />
           <Link className="header-button" href="/status">
             수집 현황
           </Link>

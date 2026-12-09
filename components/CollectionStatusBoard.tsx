@@ -228,19 +228,15 @@ function formatDateLabel(date: string): string {
   return `${year}년 ${Number(month)}월 ${Number(day)}일`;
 }
 
+/** 한국 시각으로 "2026. 11. 16. 오전 11:33" 형태. Intl은 Node·브라우저마다 결과가 달라(AM/오전) 화면 불일치 오류가 나므로 직접 만듭니다. */
 function formatDateTime(value: string): string {
-  try {
-    return new Intl.DateTimeFormat("ko-KR", {
-      timeZone: "Asia/Seoul",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit"
-    }).format(new Date(value));
-  } catch {
-    return value;
-  }
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time)) return value;
+  const kst = new Date(time + 9 * 60 * 60 * 1000); // 한국은 서머타임이 없어 +9시간 고정
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const hour = kst.getUTCHours();
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${kst.getUTCFullYear()}. ${pad(kst.getUTCMonth() + 1)}. ${pad(kst.getUTCDate())}. ${hour < 12 ? "오전" : "오후"} ${pad(hour12)}:${pad(kst.getUTCMinutes())}`;
 }
 
 function mergeStatusReports(regulatoryReport: CollectionStatusReport, dataReport: CollectionStatusReport): CollectionStatusReport {

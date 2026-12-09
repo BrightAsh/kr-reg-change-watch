@@ -79,6 +79,11 @@ jobs:
       GWANBO_LIST_URL: ${{ secrets.GWANBO_LIST_URL }}
       DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
       NEXT_PUBLIC_BASE_PATH: /kr-reg-change-watch
+      # 용량 기준: 넘으면 가장 오래된 날짜부터 정리 (scripts/prune-data.ts). GitHub 파일 한도 100MB, Pages 한도 1GB
+      RETENTION_MAX_FILE_MB: 80
+      RETENTION_MAX_SITE_MB: 900
+      RETENTION_MAX_DATA_MB: 500
+      RETENTION_KEEP_MIN_DAYS: 30
       FETCH_LOOKBACK_DAYS: 1
       DATA_FETCH_LOOKBACK_DAYS: 1
       FETCH_RETRIES: 2
@@ -486,12 +491,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm run data:prune
           npm run data:status
-          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' data/data 2>/dev/null; then
+          npm run status:update
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' data 2>/dev/null; then
             echo "::error::Conflict markers found in generated data files."
             exit 1
           fi
-          git add data/data
+          git add data
           if git diff --cached --quiet; then
             echo "No data-specific collection changes to commit."
           else
@@ -516,7 +523,7 @@ jobs:
 
       - name: Build static website
         if: ${{ env.DEPLOY_SITE == '1' }}
-        run: npm run build
+        run: bash scripts/build-site.sh
 
       - uses: actions/configure-pages@v5
         if: ${{ env.DEPLOY_SITE == '1' }}

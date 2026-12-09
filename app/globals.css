@@ -1,26 +1,95 @@
 :root {
-  --bg: #edf1f6;
-  --bg-top: #fbfcff;
-  --surface: #fbfcff;
+  /* 색은 모두 아래 변수로 관리합니다. 라이트는 :root, 다크는 [data-theme="dark"] 값만 고치면 됩니다. (NIA 모니터링과 같은 파스텔 테마) */
+  --bg: #f7f6fb;
+  --bg-top: #fbfaff;
+  --bg-grad:
+    radial-gradient(1100px 520px at -5% -10%, #eee9ff 0%, transparent 60%),
+    radial-gradient(900px 480px at 105% -5%, #ffeaf2 0%, transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, #eaf8f2 0%, transparent 60%),
+    #f7f6fb;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-soft: #f3f6fa;
-  --surface-blue: #f1f7ff;
-  --ink: #101217;
-  --ink-soft: #313845;
-  --muted: #758091;
-  --line: #d8e0eb;
-  --line-strong: #c7d2df;
-  --accent: #0a84ff;
-  --accent-dark: #0064d2;
-  --green: #21a366;
-  --orange: #f59b14;
-  --purple: #8d5cf6;
-  --red: #e5484d;
-  --shadow: 0 18px 48px rgba(33, 43, 58, 0.12);
-  --shadow-soft: 0 10px 28px rgba(33, 43, 58, 0.08);
-  --shadow-line: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --surface-soft: #faf9fd;
+  --surface-muted: #f2f0f8;
+  --surface-blue: #f0edff;
+  --accent-soft: #f0edff;
+  --accent-soft-strong: #e4deff;
+  --ink: #2b2841;
+  --ink-soft: #4d4965;
+  --muted: #8a86a3;
+  --line: #ece9f4;
+  --line-strong: #dcd7ea;
+  --accent: #7d6ef0;
+  --accent-dark: #5a49d6;
+  --on-accent: #ffffff;
+  --green: #1d9670;
+  --green-soft: #e3f6ee;
+  --green-ink: #137a5a;
+  --orange: #e0912a;
+  --orange-soft: #fff2df;
+  --purple: #a07cf0;
+  --red: #d0455f;
+  --red-soft: #ffeaee;
+  --shadow-ink: #3c3170;
+  --shadow: 0 18px 48px color-mix(in srgb, var(--shadow-ink) 13%, transparent);
+  --shadow-soft: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 4%, transparent), 0 10px 30px color-mix(in srgb, var(--shadow-ink) 7%, transparent);
+  --shadow-line: 0 1px 0 color-mix(in srgb, var(--surface) 90%, transparent) inset;
+  --hero-bg:
+    radial-gradient(520px 280px at 6% -10%, #e6dfff 0%, transparent 65%),
+    radial-gradient(520px 280px at 96% -10%, #ffdcea 0%, transparent 65%),
+    radial-gradient(640px 320px at 72% 135%, #d6f4e7 0%, transparent 62%),
+    radial-gradient(460px 260px at 18% 135%, #ffecd9 0%, transparent 62%),
+    linear-gradient(135deg, #f8f5ff 0%, #fff6fa 55%, #f2fbf7 100%);
+  --hero-line: #ebe5f8;
+  --radius: 14px;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
   --calendar-card-width: 360px;
   --system-filter-width: 520px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1c1b28;
+  --bg-top: #201f2e;
+  --bg-grad:
+    radial-gradient(1100px 520px at -5% -10%, rgba(150, 130, 255, 0.13) 0%, transparent 60%),
+    radial-gradient(900px 480px at 105% -5%, rgba(255, 150, 195, 0.09) 0%, transparent 55%),
+    radial-gradient(900px 600px at 50% 120%, rgba(120, 220, 185, 0.06) 0%, transparent 60%),
+    #1c1b28;
+  --surface: #252434;
+  --surface-raised: #2a2939;
+  --surface-soft: #2a293b;
+  --surface-muted: #313045;
+  --surface-blue: #302c50;
+  --accent-soft: #302c50;
+  --accent-soft-strong: #3b3568;
+  --ink: #edebf7;
+  --ink-soft: #cfcce2;
+  --muted: #9a97b3;
+  --line: #36354c;
+  --line-strong: #47465f;
+  --accent: #ab9fff;
+  --accent-dark: #c5bcff;
+  --on-accent: #1c1b28;
+  --green: #5fd3a8;
+  --green-soft: #1f3a33;
+  --green-ink: #7fe0bc;
+  --orange: #f2b45e;
+  --orange-soft: #3d3020;
+  --purple: #c4a8ff;
+  --red: #ff8fa3;
+  --red-soft: #45242d;
+  --shadow-ink: #000000;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-line: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --hero-bg:
+    radial-gradient(520px 280px at 6% -10%, rgba(150, 130, 255, 0.22) 0%, transparent 65%),
+    radial-gradient(520px 280px at 96% -10%, rgba(255, 140, 190, 0.14) 0%, transparent 65%),
+    radial-gradient(640px 320px at 72% 135%, rgba(110, 220, 180, 0.12) 0%, transparent 62%),
+    linear-gradient(135deg, #2a2840 0%, #2b2636 55%, #23302d 100%);
+  --hero-line: #3a3852;
+  color-scheme: dark;
 }
 
 * {
@@ -29,9 +98,10 @@
 
 html {
   min-height: 100%;
-  background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 360px);
+  background: var(--bg-grad);
+  background-attachment: fixed;
   color: var(--ink);
-  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: var(--font);
 }
 
 body {
@@ -162,9 +232,9 @@ main.app-shell + .site-footer {
   gap: 9px;
   min-height: 40px;
   padding: 9px 13px;
-  border: 1px solid rgba(199, 210, 223, 0.92);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 92%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   color: var(--ink);
   font-size: 13px;
   font-weight: 850;
@@ -177,8 +247,8 @@ main.app-shell + .site-footer {
 .header-button.active,
 .mail-alert-button.active,
 .mail-alert-button:hover {
-  border-color: rgba(10, 132, 255, 0.28);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -216,10 +286,10 @@ main.app-shell + .site-footer {
 .overview-band {
   margin-bottom: 18px;
   padding: 18px 20px;
-  border: 1px solid rgba(216, 224, 235, 0.9);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  border-radius: var(--radius);
   background:
-    linear-gradient(135deg, rgba(10, 132, 255, 0.1), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 42%),
     var(--surface-raised);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
@@ -278,10 +348,10 @@ main.app-shell + .site-footer {
   overflow-x: auto;
   margin: -2px 0 2px;
   padding: 6px;
-  border: 1px solid rgba(205, 215, 228, 0.88);
-  border-radius: 8px;
-  background: rgba(245, 248, 252, 0.94);
-  box-shadow: 0 12px 28px rgba(33, 43, 58, 0.08), var(--shadow-line);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 88%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-soft) 94%, transparent);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--shadow-ink) 8%, transparent), var(--shadow-line);
   backdrop-filter: blur(18px);
   scrollbar-width: thin;
 }
@@ -294,7 +364,7 @@ main.app-shell + .site-footer {
   min-height: 34px;
   padding: 7px 11px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink-soft);
   font-size: 13px;
@@ -304,10 +374,10 @@ main.app-shell + .site-footer {
 }
 
 .workspace-tabs button.active {
-  border-color: rgba(255, 255, 255, 0.94);
-  background: #fff;
+  border-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: var(--surface-raised);
   color: var(--ink);
-  box-shadow: 0 7px 18px rgba(33, 43, 58, 0.08), var(--shadow-line);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--shadow-ink) 8%, transparent), var(--shadow-line);
 }
 
 .workspace-tabs span {
@@ -324,9 +394,9 @@ main.app-shell + .site-footer {
   gap: 10px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid rgba(165, 181, 202, 0.95);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 95%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: var(--shadow);
   backdrop-filter: blur(18px);
   transition:
@@ -378,19 +448,19 @@ main.app-shell + .site-footer {
   height: 58px;
   min-height: 58px;
   padding: 0;
-  border-color: rgba(10, 132, 255, 0.22);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
   font-size: 12px;
   font-weight: 850;
   line-height: 1.1;
-  box-shadow: 0 8px 20px rgba(10, 132, 255, 0.1), var(--shadow-line);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 10%, transparent), var(--shadow-line);
   transform: translate(-50%, -50%);
 }
 
 .calendar-collapse-toggle:hover {
-  border-color: rgba(10, 132, 255, 0.42);
-  background: #dceeff;
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--accent-soft-strong);
 }
 
 .collapse-label-desktop {
@@ -422,9 +492,9 @@ main.app-shell + .site-footer {
   gap: 5px;
   min-width: 0;
   padding: 12px 13px;
-  border: 1px solid rgba(216, 224, 235, 0.92);
-  border-radius: 8px;
-  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-soft) 90%, transparent);
   color: var(--muted);
   font-size: 11px;
   font-weight: 750;
@@ -458,8 +528,8 @@ main.app-shell + .site-footer {
 .category-summary,
 .filter-toolbar,
 .detail-panel {
-  border: 1px solid rgba(216, 224, 235, 0.92);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: var(--radius);
   background: var(--surface-raised);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
@@ -469,7 +539,7 @@ main.app-shell + .site-footer {
   gap: 12px;
   width: var(--calendar-card-width);
   padding: 16px;
-  border-color: rgba(165, 181, 202, 0.95);
+  border-color: color-mix(in srgb, var(--line-strong) 95%, transparent);
 }
 
 .calendar-toolbar {
@@ -490,7 +560,7 @@ main.app-shell + .site-footer {
 .item-links a,
 .item-links a:visited {
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-weight: 800;
@@ -506,8 +576,8 @@ main.app-shell + .site-footer {
 }
 
 .calendar-collapse-toggle {
-  border-color: rgba(10, 132, 255, 0.22);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
   font-weight: 850;
 }
@@ -549,9 +619,9 @@ main.app-shell + .site-footer {
   place-items: center;
   gap: 1px;
   padding: 5px 2px;
-  border: 1px solid rgba(216, 224, 235, 0.82);
-  border-radius: 8px;
-  background: #fbfcff;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   color: var(--ink-soft);
   transition:
     border-color 160ms ease,
@@ -562,8 +632,8 @@ main.app-shell + .site-footer {
 }
 
 .calendar-day:hover {
-  border-color: rgba(10, 132, 255, 0.34);
-  background: #eef7ff;
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: var(--accent-soft);
   transform: translateY(-1px);
 }
 
@@ -586,8 +656,8 @@ main.app-shell + .site-footer {
 }
 
 .calendar-day.has-data {
-  border-color: rgba(10, 132, 255, 0.38);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -596,8 +666,8 @@ main.app-shell + .site-footer {
 }
 
 .calendar-day.collected-empty {
-  border-color: rgba(129, 145, 166, 0.28);
-  background: #fff;
+  border-color: color-mix(in srgb, var(--line-strong) 28%, transparent);
+  background: var(--surface-raised);
 }
 
 .calendar-day.collected-empty small {
@@ -605,24 +675,24 @@ main.app-shell + .site-footer {
 }
 
 .calendar-day.uncollected {
-  background: rgba(248, 250, 252, 0.56);
-  color: rgba(95, 111, 131, 0.58);
+  background: color-mix(in srgb, var(--surface-soft) 56%, transparent);
+  color: color-mix(in srgb, var(--muted) 58%, transparent);
 }
 
 .calendar-day.uncollected small {
-  color: rgba(95, 111, 131, 0.42);
+  color: color-mix(in srgb, var(--muted) 42%, transparent);
 }
 
 .calendar-day.selected {
   border-color: transparent;
   background: var(--accent);
-  color: #fff;
-  box-shadow: 0 10px 22px rgba(10, 132, 255, 0.24);
+  color: var(--on-accent);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 .calendar-day.selected span,
 .calendar-day.selected small {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .category-summary {
@@ -668,15 +738,15 @@ main.app-shell + .site-footer {
   min-height: 46px;
   padding: 10px 12px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-soft);
   color: var(--ink-soft);
   text-align: left;
 }
 
 .category-summary button.active {
-  border-color: rgba(10, 132, 255, 0.26);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -727,8 +797,8 @@ main.app-shell + .site-footer {
 }
 
 .filter-trigger.active {
-  border-color: rgba(10, 132, 255, 0.25);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -739,7 +809,7 @@ main.app-shell + .site-footer {
   height: 18px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 11px;
 }
 
@@ -755,9 +825,9 @@ main.app-shell + .site-footer {
   width: min(320px, calc(100vw - 36px));
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
-  box-shadow: 0 22px 58px rgba(33, 43, 58, 0.2);
+  box-shadow: 0 22px 58px color-mix(in srgb, var(--shadow-ink) 20%, transparent);
 }
 
 .filter-popover-head,
@@ -767,7 +837,7 @@ main.app-shell + .site-footer {
   justify-content: space-between;
   gap: 10px;
   padding: 12px;
-  background: #f7f9fc;
+  background: var(--surface-soft);
 }
 
 .filter-popover-head strong {
@@ -796,7 +866,7 @@ main.app-shell + .site-footer {
   align-items: center;
   min-height: 36px;
   padding: 7px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   color: var(--ink-soft);
   font-size: 13px;
   font-weight: 700;
@@ -834,7 +904,7 @@ main.app-shell + .site-footer {
 .ai-brief-button {
   border-color: transparent;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .modal-actions .secondary {
@@ -896,8 +966,8 @@ textarea {
   width: 100%;
   min-height: 42px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fbfcfe;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   color: var(--ink);
   padding: 9px 11px;
 }
@@ -905,8 +975,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  outline: 3px solid rgba(10, 132, 255, 0.16);
-  border-color: rgba(10, 132, 255, 0.72);
+  outline: 3px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 72%, transparent);
 }
 
 textarea {
@@ -973,14 +1043,14 @@ textarea {
   height: 52px;
   min-height: 52px;
   padding: 0;
-  border: 1px solid rgba(10, 132, 255, 0.28);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   color: var(--accent-dark);
   font-size: 12px;
   font-weight: 950;
   letter-spacing: 0;
-  box-shadow: 0 14px 34px rgba(33, 43, 58, 0.16), var(--shadow-line);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--shadow-ink) 16%, transparent), var(--shadow-line);
   transform: translateY(-50%);
   transition:
     background 160ms ease,
@@ -991,10 +1061,10 @@ textarea {
 }
 
 .scroll-top-button:hover {
-  border-color: rgba(10, 132, 255, 0.45);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
-  box-shadow: 0 18px 42px rgba(10, 132, 255, 0.18), var(--shadow-line);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow-line);
   transform: translateY(-52%);
 }
 
@@ -1005,20 +1075,20 @@ textarea {
   align-items: stretch;
   min-height: 136px;
   padding: 14px;
-  border: 1px solid rgba(216, 224, 235, 0.95);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+  border-radius: var(--radius);
   background: var(--surface-raised);
-  box-shadow: 0 10px 26px rgba(33, 43, 58, 0.07), var(--shadow-line);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--shadow-ink) 7%, transparent), var(--shadow-line);
 }
 
 .item-card:hover {
   border-color: var(--line-strong);
-  box-shadow: 0 14px 34px rgba(33, 43, 58, 0.11), var(--shadow-line);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--shadow-ink) 11%, transparent), var(--shadow-line);
 }
 
 .category-rail {
   width: 7px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--accent);
 }
 
@@ -1061,12 +1131,12 @@ textarea {
 }
 
 .item-meta .warn {
-  background: #fff0f0;
+  background: var(--red-soft);
   color: var(--red);
 }
 
 .item-meta .system-chip {
-  background: #eaf4ff;
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -1104,8 +1174,8 @@ textarea {
   margin: 0 0 10px;
   padding: 9px 11px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.5;
@@ -1145,8 +1215,8 @@ textarea {
 
 .item-links a:first-child {
   border-color: transparent;
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .empty-state {
@@ -1156,8 +1226,8 @@ textarea {
   min-height: 220px;
   padding: 42px 22px;
   border: 1px dashed var(--line-strong);
-  border-radius: 8px;
-  background: rgba(251, 252, 255, 0.68);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-soft) 68%, transparent);
   color: var(--muted);
   text-align: center;
 }
@@ -1173,7 +1243,7 @@ textarea {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(17, 19, 24, 0.28);
+  background: color-mix(in srgb, var(--shadow-ink) 28%, transparent);
   backdrop-filter: blur(12px);
 }
 
@@ -1184,10 +1254,10 @@ textarea {
   max-height: min(720px, calc(100vh - 40px));
   overflow: auto;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--surface) 86%, transparent);
+  border-radius: var(--radius);
   background: var(--surface-raised);
-  box-shadow: 0 28px 76px rgba(16, 18, 23, 0.26);
+  box-shadow: 0 28px 76px color-mix(in srgb, var(--shadow-ink) 26%, transparent);
 }
 
 .mail-modal {
@@ -1218,7 +1288,7 @@ textarea {
   width: 34px;
   height: 34px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-soft);
   color: var(--ink-soft);
   font-size: 22px;
@@ -1233,7 +1303,7 @@ textarea {
 
 .modal-actions button:disabled {
   background: var(--line-strong);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .mail-mode-tabs,
@@ -1246,7 +1316,7 @@ textarea {
   overflow-x: auto;
   padding: 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-soft);
 }
 
@@ -1254,7 +1324,7 @@ textarea {
 .mail-segmented button,
 .mail-choice-grid button {
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--ink-soft);
   font-size: 13px;
@@ -1271,10 +1341,10 @@ textarea {
 .mail-mode-tabs button.active,
 .mail-segmented button.active,
 .mail-choice-grid button.active {
-  border-color: rgba(255, 255, 255, 0.96);
-  background: #fff;
+  border-color: color-mix(in srgb, var(--surface) 96%, transparent);
+  background: var(--surface-raised);
   color: var(--accent-dark);
-  box-shadow: 0 7px 18px rgba(33, 43, 58, 0.08), var(--shadow-line);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--shadow-ink) 8%, transparent), var(--shadow-line);
 }
 
 .mail-field-group {
@@ -1309,8 +1379,8 @@ textarea {
 .mail-check-button {
   min-height: 42px;
   padding: 9px 12px;
-  border: 1px solid rgba(10, 132, 255, 0.24);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: var(--radius);
   background: var(--surface-blue);
   color: var(--accent-dark);
   font-size: 13px;
@@ -1357,8 +1427,8 @@ textarea {
 
 .mail-advanced {
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fbfcfe;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   overflow: hidden;
 }
 
@@ -1390,7 +1460,7 @@ textarea {
   height: 20px;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 11px;
 }
 
@@ -1467,8 +1537,8 @@ textarea {
   max-height: 160px;
   overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
 }
 
 .mail-check-group label {
@@ -1528,11 +1598,11 @@ textarea {
   min-height: 72px;
   padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(248, 250, 252, 0.82);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-soft) 82%, transparent);
   color: var(--ink-soft);
   text-align: left;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 72%, transparent);
 }
 
 .ai-provider-option strong {
@@ -1547,9 +1617,9 @@ textarea {
 }
 
 .ai-provider-option.active {
-  border-color: rgba(18, 113, 255, 0.48);
-  background: rgba(232, 241, 255, 0.88);
-  box-shadow: 0 12px 26px rgba(18, 113, 255, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 88%, transparent);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .ai-status-line {
@@ -1559,8 +1629,8 @@ textarea {
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(248, 250, 252, 0.9);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface-soft) 90%, transparent);
   color: var(--muted);
   font-size: 13px;
 }
@@ -1572,7 +1642,7 @@ textarea {
   min-height: 26px;
   padding: 0 9px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .ai-status-line strong {
@@ -1584,20 +1654,20 @@ textarea {
   gap: 12px;
   margin: 0 14px 12px;
   padding: 16px;
-  border: 1px solid rgba(196, 210, 228, 0.92);
-  border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 255, 0.96));
-  box-shadow: 0 16px 38px rgba(30, 42, 58, 0.09), var(--shadow-line);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 92%, transparent);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, transparent), color-mix(in srgb, var(--accent-soft) 96%, transparent));
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--shadow-ink) 9%, transparent), var(--shadow-line);
 }
 
 .ai-inline-panel.working {
-  border-color: rgba(18, 113, 255, 0.34);
-  background: linear-gradient(180deg, rgba(244, 249, 255, 0.98), rgba(255, 255, 255, 0.98));
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 98%, transparent), color-mix(in srgb, var(--surface) 98%, transparent));
 }
 
 .ai-inline-panel.error {
-  border-color: rgba(209, 72, 54, 0.32);
-  background: linear-gradient(180deg, rgba(255, 248, 247, 0.98), rgba(255, 255, 255, 0.98));
+  border-color: color-mix(in srgb, var(--red) 32%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--red-soft) 98%, transparent), color-mix(in srgb, var(--surface) 98%, transparent));
 }
 
 .ai-inline-head {
@@ -1644,7 +1714,7 @@ textarea {
   min-height: 28px;
   padding: 0 9px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface-raised);
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
@@ -1666,7 +1736,7 @@ textarea {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
-  border: 3px solid rgba(18, 113, 255, 0.18);
+  border: 3px solid color-mix(in srgb, var(--accent) 18%, transparent);
   border-top-color: var(--accent);
   border-radius: 999px;
   animation: ai-spin 0.78s linear infinite;
@@ -1682,8 +1752,8 @@ textarea {
   padding: 14px;
   border: 1px solid var(--line);
   border-left: 5px solid var(--accent);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
 }
 
 .digest-panel.error {
@@ -1714,9 +1784,9 @@ textarea {
   max-width: 100%;
   margin-bottom: 14px;
   padding: 9px 12px;
-  border: 1px solid rgba(216, 224, 235, 0.92);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
 
@@ -1761,9 +1831,9 @@ textarea {
 .detail-hero,
 .detail-snapshot,
 .detail-content-card {
-  border: 1px solid rgba(216, 224, 235, 0.92);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
 
@@ -1833,8 +1903,8 @@ textarea {
 
 .detail-action-button.primary {
   border-color: transparent;
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
 }
 
@@ -1865,7 +1935,7 @@ textarea {
 .detail-snapshot div {
   min-width: 0;
   padding: 14px;
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .detail-snapshot span {
@@ -1945,15 +2015,15 @@ textarea {
   min-height: 42px;
   padding: 10px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   color: var(--ink-soft);
   text-decoration: none;
 }
 
 .file-link:hover {
   border-color: var(--line-strong);
-  background: #fff;
+  background: var(--surface-raised);
 }
 
 .file-link-name {
@@ -1981,8 +2051,8 @@ textarea {
 .readable-section {
   padding: 15px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
 }
 
 .readable-section h3 {
@@ -2033,8 +2103,8 @@ textarea {
   max-width: 100%;
   height: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
+  border-radius: var(--radius);
+  background: var(--surface-raised);
 }
 
 .source-image figcaption {
@@ -2063,8 +2133,8 @@ textarea {
 .status-hero {
   margin-bottom: 16px;
   padding: 18px 20px;
-  border: 1px solid rgba(216, 224, 235, 0.92);
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 92%, transparent);
+  border-radius: var(--radius);
   background: var(--surface-raised);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
@@ -2093,9 +2163,9 @@ textarea {
 
 .status-calendar-wrap,
 .status-detail {
-  border: 1px solid rgba(216, 224, 235, 0.95);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   box-shadow: var(--shadow-soft), var(--shadow-line);
 }
 
@@ -2125,7 +2195,7 @@ textarea {
   width: 42px;
   height: 38px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-size: 16px;
@@ -2133,8 +2203,8 @@ textarea {
 }
 
 .status-calendar-head button:hover:not(:disabled) {
-  border-color: rgba(10, 132, 255, 0.34);
-  background: #eaf4ff;
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -2151,9 +2221,9 @@ textarea {
 .status-month {
   min-width: 0;
   padding: 14px;
-  border: 1px solid rgba(216, 224, 235, 0.78);
-  border-radius: 8px;
-  background: #fbfcff;
+  border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
 }
 
 .status-month h2 {
@@ -2188,7 +2258,7 @@ textarea {
 .status-day-empty {
   min-width: 0;
   min-height: 82px;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .status-day {
@@ -2205,8 +2275,8 @@ textarea {
 
 .status-day:hover,
 .status-day.selected {
-  border-color: rgba(10, 132, 255, 0.45);
-  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.1);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .status-day span {
@@ -2247,26 +2317,26 @@ textarea {
 
 .status-day.status-complete,
 .status-badge.status-complete {
-  border-color: rgba(33, 163, 102, 0.32);
-  background: #eefaf4;
+  border-color: color-mix(in srgb, var(--green) 32%, transparent);
+  background: var(--green-soft);
 }
 
 .status-day.status-partial,
 .status-badge.status-partial {
-  border-color: rgba(245, 155, 20, 0.34);
-  background: #fff7e8;
+  border-color: color-mix(in srgb, var(--orange) 34%, transparent);
+  background: var(--orange-soft);
 }
 
 .status-day.status-failed,
 .status-badge.status-failed {
-  border-color: rgba(229, 72, 77, 0.36);
-  background: #fff1f1;
+  border-color: color-mix(in srgb, var(--red) 36%, transparent);
+  background: var(--red-soft);
 }
 
 .status-day.status-not_started,
 .status-badge.status-not_started {
-  border-color: rgba(117, 128, 145, 0.28);
-  background: #f6f8fb;
+  border-color: color-mix(in srgb, var(--line-strong) 28%, transparent);
+  background: var(--surface-soft);
 }
 
 .status-day::before {
@@ -2313,7 +2383,7 @@ textarea {
   min-height: 32px;
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 12px;
   font-weight: 900;
   white-space: nowrap;
@@ -2329,7 +2399,7 @@ textarea {
 .status-detail-meta div {
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-soft);
 }
 
@@ -2370,7 +2440,7 @@ textarea {
   padding: 11px;
   border: 1px solid var(--line);
   border-left: 5px solid var(--muted);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
 }
 
@@ -2383,7 +2453,7 @@ textarea {
 }
 
 .status-method.method-external_error {
-  border-left-color: #2563eb;
+  border-left-color: var(--accent);
 }
 
 .status-method.method-skipped {
@@ -2432,28 +2502,28 @@ textarea {
   justify-content: center;
   padding: 7px 8px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-size: 12px;
   font-weight: 900;
 }
 
 .method-count {
-  background: #eefaf4;
-  color: #08733f;
+  background: var(--green-soft);
+  color: var(--green-ink);
 }
 
 .method-error-button {
-  background: #11151c;
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .method-external-button {
-  background: #e8f1ff;
-  color: #1d4ed8;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
 }
 
 .method-muted {
-  background: #eef2f6;
+  background: var(--surface-muted);
   color: var(--muted);
 }
 
@@ -2464,7 +2534,7 @@ textarea {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: rgba(16, 18, 23, 0.22);
+  background: color-mix(in srgb, var(--shadow-ink) 22%, transparent);
   animation: statusFadeIn 160ms ease-out;
 }
 
@@ -2473,11 +2543,11 @@ textarea {
   max-height: min(680px, calc(100vh - 36px));
   overflow: auto;
   padding: 16px;
-  border: 1px solid rgba(216, 224, 235, 0.96);
+  border: 1px solid color-mix(in srgb, var(--line) 96%, transparent);
   border-left: 6px solid var(--muted);
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 24px 70px rgba(16, 24, 40, 0.22), var(--shadow-line);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--shadow-ink) 22%, transparent), var(--shadow-line);
   animation: statusSlideUp 180ms ease-out;
 }
 
@@ -2490,7 +2560,7 @@ textarea {
 }
 
 .status-log-popover.method-external_error {
-  border-left-color: #2563eb;
+  border-left-color: var(--accent);
 }
 
 .status-log-popover.method-skipped {
@@ -2528,7 +2598,7 @@ textarea {
   min-height: 34px;
   padding: 7px 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface-raised);
   color: var(--ink);
   font-size: 12px;
@@ -2549,8 +2619,8 @@ textarea {
   align-items: center;
   min-height: 30px;
   padding: 6px 10px;
-  border-radius: 8px;
-  background: #eef2f6;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
   color: var(--ink);
   font-size: 12px;
   font-weight: 900;
@@ -2558,7 +2628,7 @@ textarea {
 }
 
 .status-log-result a {
-  background: #eaf4ff;
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 
@@ -2568,8 +2638,8 @@ textarea {
   padding: 12px;
   overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f8fafc;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
   color: var(--ink-soft);
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
@@ -2739,7 +2809,7 @@ textarea {
     width: 100%;
     height: 38px;
     min-height: 38px;
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
 
   .collapse-label-desktop {
@@ -2821,7 +2891,7 @@ textarea {
     width: 100%;
     height: 38px;
     min-height: 38px;
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
 
   .collapse-label-desktop {
@@ -3006,5 +3076,96 @@ textarea {
 
   .calendar-day span {
     font-size: 12px;
+  }
+}
+
+/* ───────── 테마 보강: 파스텔 라이트 / 다크 ───────── */
+.overview-band {
+  border-color: var(--hero-line);
+  background: var(--hero-bg);
+}
+
+.overview-copy h1 {
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  color: var(--accent-dark);
+  letter-spacing: 0.02em;
+}
+
+/* 로고(진한 글자)가 다크 바탕에서도 보이도록 흰 바탕을 깔아 줌 */
+:root[data-theme="dark"] .brand-logo,
+:root[data-theme="dark"] .detail-brand-bar img {
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.detail-brand-bar .theme-toggle {
+  margin-left: auto;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.theme-toggle button:hover {
+  color: var(--ink);
+}
+
+.theme-toggle button[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.theme-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+@media (max-width: 760px) {
+  /* 모바일에서는 버튼들이 세로로 쌓이므로 테마 버튼만 오른쪽 위에 작게 */
+  .header-actions .theme-toggle {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 460px) {
+  .detail-brand-bar .theme-toggle button span {
+    display: none;
+  }
+
+  .detail-brand-bar .theme-toggle button {
+    padding: 0 9px;
   }
 }

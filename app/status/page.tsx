@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CollectionStatusBoard from "@/components/CollectionStatusBoard";
+import ThemeToggle from "@/components/ThemeToggle";
 import { readCollectionStatusReport } from "@/lib/collectionStatus";
 import { readDataCollectionStatusReport } from "@/lib/dataCollectionStatus";
 
@@ -19,6 +20,7 @@ export default async function StatusPage() {
           </div>
         </Link>
         <div className="header-actions">
+          <ThemeToggle />
           <Link className="header-button" href="/">
             자료 목록
           </Link>

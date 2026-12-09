@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { CollectionLog, DailyCollection } from "./types";
+import { laterDate, readRetentionCutoff } from "./retention";
 
 export type CollectionMethodState = "ok" | "error" | "external_error" | "skipped" | "missing" | "not_started";
 export type CollectionDayState = "complete" | "partial" | "failed" | "not_started";
@@ -156,7 +157,8 @@ export async function writeCollectionStatusReport(): Promise<CollectionStatusRep
 }
 
 export async function buildCollectionStatusReport(): Promise<CollectionStatusReport> {
-  const startDate = "2026-01-01";
+  // 용량 한도로 오래된 날짜를 지웠으면 그 기준일부터 표시 (지운 날짜가 '미수집'으로 보이지 않게)
+  const startDate = laterDate("2026-01-01", await readRetentionCutoff());
   const endDate = kstToday();
   const [dailyMap, failureMap] = await Promise.all([readDailyMap(), readFailureMap()]);
   const days: CollectionDayStatus[] = [];
