@@ -4,7 +4,7 @@
     "status": "ok",
     "message": "국가법령정보센터 데이터 관련 법령/행정규칙 검색 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:36:15.856Z",
+    "at": "2026-12-09T08:15:09.915Z",
     "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
     "group": "official-law",
     "route": "국가법령정보센터 데이터 법령"
@@ -14,7 +14,7 @@
     "status": "ok",
     "message": "국가법령정보센터 데이터 관련 법령/행정규칙 검색 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:36:20.698Z",
+    "at": "2026-12-09T08:15:10.996Z",
     "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
     "group": "official-law",
     "route": "국가법령정보센터 데이터 행정규칙"
@@ -24,7 +24,7 @@
     "status": "ok",
     "message": "국민참여입법센터 데이터 키워드 웹 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:36:33.713Z",
+    "at": "2026-12-09T08:15:28.305Z",
     "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
     "group": "lawmaking",
     "route": "국민참여입법센터 데이터 입법예고"
@@ -34,7 +34,7 @@
     "status": "ok",
     "message": "국민참여입법센터 데이터 키워드 웹 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:37:11.529Z",
+    "at": "2026-12-09T08:16:05.773Z",
     "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
     "group": "lawmaking",
     "route": "국민참여입법센터 데이터 행정예고"
@@ -44,7 +44,7 @@
     "status": "ok",
     "message": "국민참여입법센터 데이터 키워드 웹 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:37:54.376Z",
+    "at": "2026-12-09T08:16:28.019Z",
     "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
     "group": "lawmaking",
     "route": "국민참여입법센터 국회입법현황"
@@ -54,7 +54,7 @@
     "status": "ok",
     "message": "전자관보 API 데이터 키워드 필터 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:37:55.126Z",
+    "at": "2026-12-09T08:16:29.046Z",
     "url": "https://www.data.go.kr/data/15109157/openapi.do",
     "group": "gazette",
     "route": "대한민국 전자관보 데이터 검색"
@@ -64,7 +64,7 @@
     "status": "ok",
     "message": "과기정통부 자바스크립트 게시판 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:37:57.506Z",
+    "at": "2026-12-09T08:16:32.239Z",
     "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=103&mId=108",
     "group": "msit",
     "route": "과학기술정보통신부 훈령예규고시"
@@ -74,7 +74,7 @@
     "status": "ok",
     "message": "과기정통부 자바스크립트 게시판 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:37:59.905Z",
+    "at": "2026-12-09T08:16:35.518Z",
     "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=103&mId=109",
     "group": "msit",
     "route": "과학기술정보통신부 입법행정예고"
@@ -84,7 +84,7 @@
     "status": "ok",
     "message": "과기정통부 자바스크립트 게시판 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:02.174Z",
+    "at": "2026-12-09T08:16:38.461Z",
     "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=121&mId=310",
     "group": "msit",
     "route": "과학기술정보통신부 공지사항"
@@ -94,47 +94,47 @@
     "status": "ok",
     "message": "과기정통부 자바스크립트 게시판 목록 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:04.809Z",
+    "at": "2026-12-09T08:16:41.648Z",
     "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=121&mId=311",
     "group": "msit",
     "route": "과학기술정보통신부 사업공고"
   },
   {
     "source": "한국데이터산업진흥원 공지사항",
-    "status": "error",
-    "message": "GET https://www.kdata.or.kr/kr/board/notice_01/boardList.do failed after 2 attempt(s): curl-first failed: curl failed with code 60 (null); fetch failed",
+    "status": "ok",
+    "message": "K-DATA 게시판 목록/본문 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:11.301Z",
+    "at": "2026-12-09T08:16:43.458Z",
     "url": "https://www.kdata.or.kr/kr/board/notice_01/boardList.do",
     "group": "kdata",
     "route": "한국데이터산업진흥원 공지사항"
   },
   {
     "source": "한국데이터산업진흥원 보도자료",
-    "status": "error",
-    "message": "GET https://www.kdata.or.kr/kr/board/promotion_01/boardList.do failed after 2 attempt(s): curl-first failed: curl failed with code 60 (null); fetch failed",
+    "status": "ok",
+    "message": "K-DATA 게시판 목록/본문 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:17.406Z",
+    "at": "2026-12-09T08:16:46.953Z",
     "url": "https://www.kdata.or.kr/kr/board/promotion_01/boardList.do",
     "group": "kdata",
     "route": "한국데이터산업진흥원 보도자료"
   },
   {
     "source": "한국데이터산업진흥원 조사연구보고서",
-    "status": "error",
-    "message": "GET https://www.kdata.or.kr/kr/board/info_01/boardList.do failed after 2 attempt(s): curl-first failed: curl failed with code 60 (null); fetch failed",
+    "status": "ok",
+    "message": "K-DATA 게시판 목록/본문 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:23.436Z",
+    "at": "2026-12-09T08:16:48.671Z",
     "url": "https://www.kdata.or.kr/kr/board/info_01/boardList.do",
     "group": "kdata",
     "route": "한국데이터산업진흥원 조사연구보고서"
   },
   {
     "source": "한국데이터산업진흥원 데이터 산업 동향",
-    "status": "error",
-    "message": "GET https://www.kdata.or.kr/kr/board/info_11/boardList.do failed after 2 attempt(s): curl-first failed: curl failed with code 60 (null); fetch failed",
+    "status": "ok",
+    "message": "K-DATA 게시판 목록/본문 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:29.415Z",
+    "at": "2026-12-09T08:16:50.278Z",
     "url": "https://www.kdata.or.kr/kr/board/info_11/boardList.do",
     "group": "kdata",
     "route": "한국데이터산업진흥원 데이터 산업 동향"
@@ -144,7 +144,7 @@
     "status": "ok",
     "message": "데이터 원윈도우 JSON 목록/본문 API 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:30.118Z",
+    "at": "2026-12-09T08:16:52.188Z",
     "url": "https://www.data1window.kr/dbPcyEvlSys/list",
     "group": "data-one-window",
     "route": "데이터 원윈도우 정책지침"
@@ -154,7 +154,7 @@
     "status": "ok",
     "message": "데이터 원윈도우 JSON 목록/본문 API 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:31.081Z",
+    "at": "2026-12-09T08:16:53.306Z",
     "url": "https://www.data1window.kr/ntcMttr/list",
     "group": "data-one-window",
     "route": "데이터 원윈도우 공지사항"
@@ -164,7 +164,7 @@
     "status": "ok",
     "message": "정부/공공 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:36.510Z",
+    "at": "2026-12-09T08:17:02.757Z",
     "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000016",
     "group": "mois",
     "route": "행정안전부 훈령예규고시"
@@ -174,7 +174,7 @@
     "status": "ok",
     "message": "정부/공공 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:43.243Z",
+    "at": "2026-12-09T08:17:14.742Z",
     "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000017",
     "group": "mois",
     "route": "행정안전부 입법행정예고"
@@ -184,7 +184,7 @@
     "status": "ok",
     "message": "정부/공공 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:44.441Z",
+    "at": "2026-12-09T08:17:17.175Z",
     "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000018",
     "group": "mois",
     "route": "행정안전부 법령자료실"
@@ -194,7 +194,7 @@
     "status": "ok",
     "message": "정부/공공 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:47.440Z",
+    "at": "2026-12-09T08:17:22.242Z",
     "url": "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardList.do?bbsId=BBSMSTR_000000000006",
     "group": "mois",
     "route": "행정안전부 알립니다"
@@ -204,7 +204,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:50.070Z",
+    "at": "2026-12-09T08:17:25.631Z",
     "url": "https://mods.go.kr/board.es?mid=a10403010000&bid=1401&nPage=1",
     "group": "mods",
     "route": "국가데이터처 법령"
@@ -214,7 +214,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:52.784Z",
+    "at": "2026-12-09T08:17:29.036Z",
     "url": "https://mods.go.kr/board.es?mid=a10403020000&bid=1402&nPage=1",
     "group": "mods",
     "route": "국가데이터처 입법예고"
@@ -224,7 +224,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:38:55.258Z",
+    "at": "2026-12-09T08:17:32.331Z",
     "url": "https://mods.go.kr/board.es?mid=a10403030000&bid=1403&nPage=1",
     "group": "mods",
     "route": "국가데이터처 훈령"
@@ -234,7 +234,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:39:31.082Z",
+    "at": "2026-12-09T08:18:12.581Z",
     "url": "https://mods.go.kr/board.es?mid=a10403040000&bid=107&nPage=1",
     "group": "mods",
     "route": "국가데이터처 고시"
@@ -244,7 +244,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:39:57.121Z",
+    "at": "2026-12-09T08:18:15.514Z",
     "url": "https://mods.go.kr/board.es?mid=a10403050000&bid=1404&nPage=1",
     "group": "mods",
     "route": "국가데이터처 예규"
@@ -254,7 +254,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:39:59.318Z",
+    "at": "2026-12-09T08:18:28.843Z",
     "url": "https://mods.go.kr/board.es?mid=a10403060000&bid=10620&nPage=1",
     "group": "mods",
     "route": "국가데이터처 기타 법령자료"
@@ -264,7 +264,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:40:32.986Z",
+    "at": "2026-12-09T08:19:30.643Z",
     "url": "https://mods.go.kr/board.es?mid=a10407040100&bid=8705&nPage=1",
     "group": "mods",
     "route": "국가데이터처 통계기반정책평가 관련자료"
@@ -274,7 +274,7 @@
     "status": "ok",
     "message": "국가데이터처 게시판 HTML 수집 완료",
     "count": 0,
-    "at": "2026-12-09T06:40:35.487Z",
+    "at": "2026-12-09T08:19:33.625Z",
     "url": "https://mods.go.kr/board.es?mid=a10409060100&bid=67&nPage=1",
     "group": "mods",
     "route": "국가데이터처 통계품질관리 자료실"
@@ -283,8 +283,8 @@
     "source": "공공데이터포털 공지사항",
     "status": "ok",
     "message": "정부/공공 게시판 HTML 수집 완료",
-    "count": 0,
-    "at": "2026-12-09T06:40:37.113Z",
+    "count": 1,
+    "at": "2026-12-09T08:19:37.837Z",
     "url": "https://www.data.go.kr/bbs/ntc/selectNoticeListView.do",
     "group": "data-go-kr",
     "route": "공공데이터포털 공지사항"
