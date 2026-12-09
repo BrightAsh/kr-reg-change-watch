@@ -69,7 +69,7 @@ jobs:
       id-token: write
     environment:
       name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_site == 'false' && 'collection-test' || 'github-pages' }}
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     env:
       LAW_OPEN_API_OC: ${{ secrets.LAW_OPEN_API_OC }}
       LAW_OC: ${{ secrets.LAW_OC }}
@@ -543,6 +543,17 @@ jobs:
 
       - id: deployment
         if: ${{ env.DEPLOY_SITE == '1' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # 배포 파일을 올린 직후 GitHub가 아직 못 찾아 실패하는 경우가 있어("No artifacts named github-pages"),
+      # 30초 기다렸다 한 번 더 배포합니다. 두 번째도 실패하면 실행이 실패로 표시됩니다.
+      - name: Wait before retrying Pages deploy
+        if: ${{ always() && env.DEPLOY_SITE == '1' && steps.deployment.outcome == 'failure' }}
+        run: sleep 30
+
+      - id: deployment_retry
+        if: ${{ always() && env.DEPLOY_SITE == '1' && steps.deployment.outcome == 'failure' }}
         uses: actions/deploy-pages@v4
 
       - name: Fail if data collection failed
