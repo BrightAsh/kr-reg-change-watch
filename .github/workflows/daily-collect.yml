@@ -150,6 +150,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Trust extra intermediate CA certificates
+        # 중간 인증서를 빠뜨리는 사이트(kdata.or.kr 등) 대응. 설명: certs/README.md
+        run: |
+          sudo cp certs/extra-ca.pem /usr/local/share/ca-certificates/kr-reg-extra-ca.crt
+          sudo update-ca-certificates
+          # 이후 단계의 Node(fetch)도 같은 인증서를 신뢰하도록
+          echo "NODE_EXTRA_CA_CERTS=$GITHUB_WORKSPACE/certs/extra-ca.pem" >> "$GITHUB_ENV"
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
