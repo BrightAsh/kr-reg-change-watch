@@ -1,0 +1,22 @@
+{
+  "cutoff_date": "2026-04-01",
+  "updated_at": "2026-12-09T06:35:25.233Z",
+  "limits": {
+    "max_file_mb": 80,
+    "max_site_mb": 900,
+    "max_data_mb": 500,
+    "keep_min_days": 30
+  },
+  "last_removed": {
+    "from": "2026-02-01",
+    "to": "2026-03-31",
+    "days": 55
+  },
+  "total_removed_dates": 55,
+  "metrics": {
+    "largest_file_mb": 74,
+    "site_estimate_mb": 889.5,
+    "data_mb": 238.8,
+    "item_count": 13555
+  }
+}
