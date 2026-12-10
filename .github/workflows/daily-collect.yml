@@ -1,6 +1,6 @@
 name: Daily collect and deploy
 
-run-name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_date != '' && format('Daily collect {0}', github.event.inputs.target_date) || 'Daily collect and deploy' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_date != '' && format('Daily collect {0}', github.event.inputs.target_date) || github.event_name == 'schedule' && github.event.schedule == '17 15 * * *' && '자동 수집 (매일 0시)' || github.event_name == 'schedule' && github.event.schedule == '47 18 * * *' && '자동 수집 (보조 · 0시 예약이 빠졌을 때)' || github.event_name == 'schedule' && '자동 재수집 (실패한 곳만 · 0시 예약이 빠졌으면 전체)' || github.event_name == 'push' && '사이트 배포 (코드 변경)' || 'Daily collect and deploy' }}
 
 on:
   push:
@@ -8,9 +8,12 @@ on:
       - main
     paths-ignore:
       - "data/**"
+  # GitHub 예약 실행은 정각에 몰려 몇 시간씩 늦거나 아예 빠지는 일이 있어 정각을 피하고 보조 예약을 둡니다.
+  # 어느 예약이든 그 날짜를 처음 수집한 실행만 메일을 보내고, 이미 수집된 날짜면 실패한 곳만 다시 수집합니다.
   schedule:
-    - cron: "0 15 * * *"
-    - cron: "0 23 * * *"
+    - cron: "17 15 * * *"  # 한국시간 00:17 정기 수집 + 메일
+    - cron: "47 18 * * *"  # 한국시간 03:47 보조 (위 예약이 빠졌을 때 대신 수집 + 메일)
+    - cron: "17 23 * * *"  # 한국시간 08:17 실패한 곳 재수집 (앞 예약이 모두 빠졌으면 전체 수집 + 메일)
   workflow_dispatch:
     inputs:
       target_date:
@@ -157,6 +160,15 @@ jobs:
           sudo update-ca-certificates
           # 이후 단계의 Node(fetch)도 같은 인증서를 신뢰하도록
           echo "NODE_EXTRA_CA_CERTS=$GITHUB_WORKSPACE/certs/extra-ca.pem" >> "$GITHUB_ENV"
+
+      - name: Check whether the target date was already collected
+        # 예약 실행이 늦게 겹쳐 들어와도 메일은 그 날짜를 처음 수집한 실행에서 한 번만 보냅니다.
+        if: ${{ github.event_name != 'push' && env.DEPLOY_ONLY != '1' }}
+        run: |
+          target="${TARGET_DATE:-$(TZ=Asia/Seoul date -d yesterday +%F)}"
+          if [ -f "data/daily/${target}.json" ]; then first=0; else first=1; fi
+          echo "FIRST_COLLECTION=${first}" >> "$GITHUB_ENV"
+          echo "Target date ${target}: first collection = ${first}"
 
       - uses: actions/setup-node@v4
         with:
@@ -339,7 +351,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           ORIGINAL_COLLECT_SOURCES: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.collect_sources || '' }}
           ORIGINAL_MAIL_TO_OVERRIDE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mail_to_override || '' }}
-          ORIGINAL_SEND_MAIL: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 15 * * *') || (github.event_name == 'workflow_dispatch' && github.event.inputs.send_mail == 'true') }}
+          ORIGINAL_SEND_MAIL: ${{ (github.event_name == 'schedule' && env.FIRST_COLLECTION == '1') || (github.event_name == 'workflow_dispatch' && github.event.inputs.send_mail == 'true') }}
         run: |
           set -euo pipefail
 
@@ -596,7 +608,7 @@ jobs:
           fi
 
       - name: Send mail alerts
-        if: ${{ steps.collect.outcome == 'success' && steps.verify.outcome == 'success' && (steps.data_collect.outcome == 'success' || steps.data_collect.outcome == 'skipped') && ((github.event_name == 'schedule' && github.event.schedule == '0 15 * * *') || github.event.inputs.send_mail == 'true') }}
+        if: ${{ steps.collect.outcome == 'success' && steps.verify.outcome == 'success' && (steps.data_collect.outcome == 'success' || steps.data_collect.outcome == 'skipped') && ((github.event_name == 'schedule' && env.FIRST_COLLECTION == '1') || github.event.inputs.send_mail == 'true') }}
         run: |
           if [ -n "$TARGET_DATE" ]; then
             npm run mail:send -- --date "$TARGET_DATE"
