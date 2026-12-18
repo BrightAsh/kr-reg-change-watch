@@ -1,7 +1,9 @@
 {
-  "today": "2026-12-17",
-  "yesterday": "2026-12-16",
-  "added": [
+  "today": "2026-12-18",
+  "yesterday": "2026-12-17",
+  "added": [],
+  "changed": [],
+  "removed": [
     {
       "summary": null,
       "diff_summary": null,
@@ -349,34 +351,6 @@
       "source_record_id": "448364",
       "id": "456217a2d7eeeea3",
       "category": "notice"
-    }
-  ],
-  "changed": [],
-  "removed": [
-    {
-      "summary": null,
-      "diff_summary": null,
-      "auto_summary": false,
-      "collected_at": "2026-12-16T22:52:39.431Z",
-      "collection_date": "2026-12-16",
-      "source": "행정안전부 알립니다",
-      "source_type": "ministry_board",
-      "ministry": "행정안전부",
-      "document_type": "law",
-      "title": "2026년 전국 통합데이터 개방 확대사업 계약체결 결과 공개",
-      "issue_number": null,
-      "publish_date": "2026-12-16",
-      "effective_date": null,
-      "change_type": "unknown",
-      "original_url": "https://www.mois.go.kr/frt/bbs/type013/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000006&nttId=131801",
-      "attachment_urls": [],
-      "raw_text": "행정안전부 알립니다 2026년 전국 통합데이터 개방 확대사업 계약체결 결과 공개 7192 2026년 전국 통합데이터 개방 확대사업 계약체결 결과 공개 공공데이터분석관리과 2026.12.16. 215",
-      "raw_hash": "4b7c2dc1ed17edaccde2313aec674e6782f22c58d0be578200ee79fa85bfa6e4",
-      "confidence": "official_notice",
-      "verification_required": false,
-      "source_record_id": "BBSMSTR_000000000006",
-      "id": "4ca663019e9be656",
-      "category": "law"
     }
   ]
 }
