@@ -1,9 +1,10 @@
 {
-  "last_run_at": "2026-12-23T03:19:42.079Z",
-  "last_target_date": "2026-12-22",
-  "item_count": 11951,
-  "changed_count": 0,
+  "last_run_at": "2026-12-23T20:50:55.245Z",
+  "last_target_date": "2026-12-23",
+  "item_count": 12009,
+  "changed_count": 58,
   "available_dates": [
+    "2026-12-23",
     "2026-12-22",
     "2026-12-21",
     "2026-12-20",
@@ -184,24 +185,14 @@
     "2026-05-02",
     "2026-05-01"
   ],
-  "cache_hit": true,
+  "cache_hit": false,
   "logs": [
     {
       "source": "국가법령정보센터 법령 변경이력 본문 보강",
       "status": "ok",
-      "message": "법제처 lawService API로 개정문/제개정이유 89건을 보강했습니다.",
-      "count": 89,
-      "at": "2026-12-22T21:02:09.707Z",
-      "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
-      "group": "official-law",
-      "route": "국가법령정보센터 법령 변경이력"
-    },
-    {
-      "source": "국가법령정보센터 법령 변경이력 본문 보강",
-      "status": "skipped",
-      "message": "본문 보강 시간 예산 600초를 초과해 27건은 원문 링크 기준으로 저장했습니다.",
-      "count": 27,
-      "at": "2026-12-22T21:02:09.707Z",
+      "message": "법제처 lawService API로 개정문/제개정이유 33건을 보강했습니다.",
+      "count": 33,
+      "at": "2026-12-23T20:44:04.932Z",
       "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
       "group": "official-law",
       "route": "국가법령정보센터 법령 변경이력"
@@ -209,9 +200,9 @@
     {
       "source": "국가법령정보센터 법령 변경이력",
       "status": "ok",
-      "message": "법제처 공식 법령 변경이력 API 수집 완료. 원자료 344행을 법령 단위 116건으로 묶었습니다.",
-      "count": 116,
-      "at": "2026-12-22T21:02:09.707Z",
+      "message": "법제처 공식 법령 변경이력 API 수집 완료. 원자료 81행을 법령 단위 33건으로 묶었습니다.",
+      "count": 33,
+      "at": "2026-12-23T20:44:04.932Z",
       "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
       "group": "official-law",
       "route": "국가법령정보센터 법령 변경이력"
@@ -220,8 +211,8 @@
       "source": "국가법령정보센터 일자별 조문 개정 이력",
       "status": "ok",
       "message": "법제처 공식 일자별 조문 개정 이력 API 수집 완료.",
-      "count": 80,
-      "at": "2026-12-22T21:02:20.246Z",
+      "count": 3,
+      "at": "2026-12-23T20:44:07.095Z",
       "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
       "group": "official-law",
       "route": "국가법령정보센터 일자별 조문 개정 이력"
@@ -230,8 +221,8 @@
       "source": "국가법령정보센터 행정규칙",
       "status": "ok",
       "message": "법제처 공식 행정규칙 목록/본문 API 수집 완료",
-      "count": 15,
-      "at": "2026-12-22T21:03:05.354Z",
+      "count": 5,
+      "at": "2026-12-23T20:44:26.452Z",
       "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
       "group": "official-law",
       "route": "국가법령정보센터 행정규칙"
@@ -240,8 +231,8 @@
       "source": "국가법령정보센터 행정규칙 신구법 비교",
       "status": "ok",
       "message": "법제처 공식 행정규칙 신구법 비교 API 수집 완료",
-      "count": 15,
-      "at": "2026-12-22T21:03:56.291Z",
+      "count": 5,
+      "at": "2026-12-23T20:44:45.519Z",
       "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
       "group": "official-law",
       "route": "국가법령정보센터 행정규칙 신구법 비교"
@@ -251,7 +242,7 @@
       "status": "ok",
       "message": "국민참여입법센터 공개 XML API 수집 완료. 응답 참고: 법제처: retMsg 500, 표시할 항목 없음; 행정안전부: retMsg 500, 표시할 항목 없음; 기획재정부: retMsg 500, 표시할 항목 없음",
       "count": 0,
-      "at": "2026-12-22T21:04:01.959Z",
+      "at": "2026-12-23T20:44:49.324Z",
       "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
       "group": "lawmaking",
       "route": "국민참여입법센터 입법예고"
@@ -261,7 +252,7 @@
       "status": "ok",
       "message": "국민참여입법센터 공개 XML API 수집 완료. 응답 참고: 법제처: retMsg 500, 표시할 항목 없음; 행정안전부: retMsg 500, 표시할 항목 없음; 기획재정부: retMsg 500, 표시할 항목 없음",
       "count": 0,
-      "at": "2026-12-22T21:04:06.816Z",
+      "at": "2026-12-23T20:44:52.851Z",
       "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
       "group": "lawmaking",
       "route": "국민참여입법센터 입법예고(수정일 기준)"
@@ -271,7 +262,7 @@
       "status": "ok",
       "message": "국민참여입법센터 공개 XML API 수집 완료.",
       "count": 0,
-      "at": "2026-12-22T21:06:10.468Z",
+      "at": "2026-12-23T20:46:01.750Z",
       "url": "https://opinion.lawmaking.go.kr/api/operationGuide",
       "group": "lawmaking",
       "route": "국민참여입법센터 행정예고"
@@ -281,7 +272,7 @@
       "status": "ok",
       "message": "설정된 관보 API URL 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:11.499Z",
+      "at": "2026-12-23T20:46:02.507Z",
       "url": "https://www.data.go.kr/data/15109157/openapi.do",
       "group": "gazette",
       "route": "대한민국 전자관보"
@@ -290,8 +281,8 @@
       "source": "행정안전부 훈령·예규·고시",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 1,
-      "at": "2026-12-22T21:06:18.961Z",
+      "count": 0,
+      "at": "2026-12-23T20:46:03.831Z",
       "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000016",
       "group": "ministry-board",
       "route": "행정안전부 훈령·예규·고시"
@@ -301,7 +292,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:20.849Z",
+      "at": "2026-12-23T20:46:05.151Z",
       "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000017",
       "group": "ministry-board",
       "route": "행정안전부 입법·행정예고"
@@ -311,7 +302,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:27.064Z",
+      "at": "2026-12-23T20:46:09.293Z",
       "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000018",
       "group": "ministry-board",
       "route": "행정안전부 법령자료실"
@@ -321,7 +312,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:30.978Z",
+      "at": "2026-12-23T20:46:11.992Z",
       "url": "https://mofe.go.kr/com/bbs/ComtnbbsList.do?bbsId=MOSFBBS_000000000059&menuNo=7080200",
       "group": "ministry-board",
       "route": "기획재정부 법령자료실"
@@ -331,7 +322,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:34.960Z",
+      "at": "2026-12-23T20:46:14.807Z",
       "url": "https://mofe.go.kr/lw/entexlaw.do?bbsId=MOSFBBS_000000000058&menuNo=7080300",
       "group": "ministry-board",
       "route": "기획재정부 영문법령정보"
@@ -341,7 +332,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:06:38.875Z",
+      "at": "2026-12-23T20:46:17.423Z",
       "url": "https://mofe.go.kr/lw/taxtrt.do?bbsId=MOSFBBS_000000000057&menuNo=7050100",
       "group": "ministry-board",
       "route": "기획재정부 조세조약"
@@ -350,8 +341,8 @@
       "source": "기획재정부 훈령",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 3,
-      "at": "2026-12-22T21:07:30.921Z",
+      "count": 0,
+      "at": "2026-12-23T20:46:20.260Z",
       "url": "https://mofe.go.kr/lw/admrul.do?bbsId=MOSFBBS_000000000118&menuNo=7090100",
       "group": "ministry-board",
       "route": "기획재정부 훈령"
@@ -361,7 +352,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:07:34.579Z",
+      "at": "2026-12-23T20:46:46.470Z",
       "url": "https://mofe.go.kr/lw/denm/TbDenmList.do?bbsId=MOSFBBS_000000000119&menuNo=7090100",
       "group": "ministry-board",
       "route": "기획재정부 예규"
@@ -371,7 +362,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:07:38.300Z",
+      "at": "2026-12-23T20:46:48.845Z",
       "url": "https://mofe.go.kr/lw/denm/TbDenmList.do?bbsId=MOSFBBS_000000000120&menuNo=7090200",
       "group": "ministry-board",
       "route": "기획재정부 고시"
@@ -381,7 +372,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:08:05.894Z",
+      "at": "2026-12-23T20:46:51.435Z",
       "url": "https://mofe.go.kr/lw/pblanc/TbPblancList.do?bbsId=MOSFBBS_000000000060&menuNo=7090200",
       "group": "ministry-board",
       "route": "기획재정부 공고"
@@ -391,7 +382,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:08:09.581Z",
+      "at": "2026-12-23T20:46:54.163Z",
       "url": "https://mofe.go.kr/lw/denm/TbDenmList.do?bbsId=MOSFBBS_000000000121&menuNo=7090200",
       "group": "ministry-board",
       "route": "기획재정부 지침"
@@ -400,8 +391,8 @@
       "source": "기획재정부 입법예고",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 0,
-      "at": "2026-12-22T21:08:40.989Z",
+      "count": 1,
+      "at": "2026-12-23T20:47:32.509Z",
       "url": "https://mofe.go.kr/lw/lap/TbPrvntcList.do?bbsId=MOSFBBS_000000000055&menuNo=7050300",
       "group": "ministry-board",
       "route": "기획재정부 입법예고"
@@ -411,7 +402,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:08:48.108Z",
+      "at": "2026-12-23T20:48:11.513Z",
       "url": "https://mofe.go.kr/lw/lap/TbPrvntcList.do?bbsId=MOSFBBS_000000000056&menuNo=7050300",
       "group": "ministry-board",
       "route": "기획재정부 행정예고"
@@ -421,7 +412,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:08:50.546Z",
+      "at": "2026-12-23T20:48:13.345Z",
       "url": "https://www.motir.go.kr/kor/article/ATCLa1cb24c71",
       "group": "motir",
       "route": "산업통상부 입법예고"
@@ -431,7 +422,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:08:53.044Z",
+      "at": "2026-12-23T20:48:15.182Z",
       "url": "https://www.motir.go.kr/kor/article/ATCLa6723dc7b",
       "group": "motir",
       "route": "산업통상부 행정예고"
@@ -440,8 +431,8 @@
       "source": "산업통상부 고시",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 0,
-      "at": "2026-12-22T21:08:55.542Z",
+      "count": 1,
+      "at": "2026-12-23T20:48:22.155Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL0c554f816",
       "group": "motir",
       "route": "산업통상부 고시"
@@ -450,8 +441,8 @@
       "source": "산업통상부 공고",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 2,
-      "at": "2026-12-22T21:10:04.064Z",
+      "count": 3,
+      "at": "2026-12-23T20:49:19.681Z",
       "url": "https://www.motir.go.kr/kor/article/ATCLc01b2801b",
       "group": "motir",
       "route": "산업통상부 공고"
@@ -461,7 +452,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:10:06.288Z",
+      "at": "2026-12-23T20:49:21.397Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL6c89ac4d8",
       "group": "motir",
       "route": "산업통상부 구.정통부고시"
@@ -471,7 +462,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:10:08.502Z",
+      "at": "2026-12-23T20:49:23.093Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL32ba1ce4a",
       "group": "motir",
       "route": "산업통상부 구.재경부고시"
@@ -480,8 +471,8 @@
       "source": "산업통상부 훈령",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 0,
-      "at": "2026-12-22T21:10:11.079Z",
+      "count": 8,
+      "at": "2026-12-23T20:50:34.053Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL825d20c7e",
       "group": "motir",
       "route": "산업통상부 훈령"
@@ -490,8 +481,8 @@
       "source": "산업통상부 예규",
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
-      "count": 0,
-      "at": "2026-12-22T21:10:39.622Z",
+      "count": 1,
+      "at": "2026-12-23T20:50:39.367Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL520ce518e",
       "group": "motir",
       "route": "산업통상부 예규"
@@ -501,7 +492,7 @@
       "status": "ok",
       "message": "공식 게시판 HTML 수집 완료",
       "count": 0,
-      "at": "2026-12-22T21:10:42.185Z",
+      "at": "2026-12-23T20:50:41.080Z",
       "url": "https://www.motir.go.kr/kor/article/ATCL516d59376",
       "group": "motir",
       "route": "산업통상부 지침"
@@ -510,8 +501,8 @@
       "source": "ALIO 공공기관 법령/지침",
       "status": "ok",
       "message": "ALIO 법령/지침 원문 수집 완료",
-      "count": 0,
-      "at": "2026-12-22T21:10:43.334Z",
+      "count": 1,
+      "at": "2026-12-23T20:50:45.080Z",
       "url": "https://www.alio.go.kr/etc/etcLawDtl.do",
       "group": "alio",
       "route": "ALIO 공공기관 법령/지침"
@@ -520,8 +511,8 @@
       "source": "ALIO 공공정책자료",
       "status": "ok",
       "message": "ALIO 정책자료/보도자료 수집 완료",
-      "count": 1,
-      "at": "2026-12-22T21:10:48.354Z",
+      "count": 2,
+      "at": "2026-12-23T20:50:49.786Z",
       "url": "https://www.alio.go.kr/etc/etcPdsList.do",
       "group": "alio",
       "route": "ALIO 공공정책자료"
@@ -531,23 +522,9 @@
       "status": "ok",
       "message": "뉴스 보조 수집 완료. 뉴스는 공식 변경으로 표시하지 않습니다.",
       "count": 0,
-      "at": "2026-12-22T21:10:52.062Z",
+      "at": "2026-12-23T20:50:52.491Z",
       "group": "naver-news",
       "route": "네이버 뉴스 검색 API"
-    },
-    {
-      "source": "수집 재시도",
-      "status": "ok",
-      "message": "선택된 수집 경로가 이미 모두 성공 상태라 재수집하지 않았습니다.",
-      "count": 217,
-      "at": "2026-12-22T23:36:46.535Z"
-    },
-    {
-      "source": "수집 재시도",
-      "status": "ok",
-      "message": "선택된 수집 경로가 이미 모두 성공 상태라 재수집하지 않았습니다.",
-      "count": 217,
-      "at": "2026-12-23T03:19:41.561Z"
     }
   ]
 }
