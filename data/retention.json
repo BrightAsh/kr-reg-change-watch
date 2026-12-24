@@ -1,6 +1,6 @@
 {
-  "cutoff_date": "2026-05-02",
-  "updated_at": "2026-12-23T20:56:46.233Z",
+  "cutoff_date": "2026-05-07",
+  "updated_at": "2026-12-24T21:01:30.624Z",
   "limits": {
     "max_file_mb": 80,
     "max_site_mb": 900,
@@ -8,15 +8,15 @@
     "keep_min_days": 30
   },
   "last_removed": {
-    "from": "2026-05-01",
-    "to": "2026-05-01",
-    "days": 1
+    "from": "2026-05-02",
+    "to": "2026-05-06",
+    "days": 5
   },
-  "total_removed_dates": 86,
+  "total_removed_dates": 91,
   "metrics": {
-    "largest_file_mb": 69.2,
-    "site_estimate_mb": 898.4,
-    "data_mb": 223.5,
-    "item_count": 12774
+    "largest_file_mb": 67.9,
+    "site_estimate_mb": 886.5,
+    "data_mb": 219.1,
+    "item_count": 12638
   }
 }
