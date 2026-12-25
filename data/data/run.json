@@ -1,5 +1,5 @@
 {
-  "last_run_at": "2026-12-25T20:45:48.089Z",
+  "last_run_at": "2026-12-25T23:15:29.011Z",
   "last_target_date": "2026-12-25",
   "item_count": 819,
   "changed_count": 0,
@@ -187,7 +187,7 @@
     "2026-05-08",
     "2026-05-07"
   ],
-  "cache_hit": false,
+  "cache_hit": true,
   "logs": [
     {
       "source": "국가법령정보센터 데이터 법령",
@@ -478,6 +478,13 @@
       "url": "https://www.data.go.kr/bbs/ntc/selectNoticeListView.do",
       "group": "data-go-kr",
       "route": "공공데이터포털 공지사항"
+    },
+    {
+      "source": "데이터 수집 캐시",
+      "status": "ok",
+      "message": "2026-12-25 데이터 전용 수집 캐시를 재사용했습니다.",
+      "count": 0,
+      "at": "2026-12-25T23:15:29.011Z"
     }
   ]
 }
